@@ -16,11 +16,11 @@
         "lint:fix": "npm run lint -- --fix"
     },
     "dependencies": {
-        "@ai-sdk/anthropic": "^4.0.111",
+        "@ai-sdk/anthropic": "^4.0.112",
         "@chamvi/app": "^0.12.0",
         "@chamvi/cli": "^0.12.0",
         "@chamvi/ui": "^0.12.0",
-        "ai": "^7.0.184",
+        "ai": "^7.0.185",
         "pg": "^8",
         "typeorm": "^1.1.3",
         "zod": "^4.1.8"
