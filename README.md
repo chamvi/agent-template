@@ -268,6 +268,18 @@ The environment variables are listed in the [app reference](https://chamvi.dev/r
 ## Upgrading chamvi
 
 Bump `@chamvi/app`, `@chamvi/cli` and `@chamvi/ui` together, then refresh the lockfile with `npm install`.
+For 0.12 to 0.13 (see [Upgrading to 0.13](https://chamvi.dev/guide/upgrading#upgrading-to-0-13)):
+
+- A store migration ships (`UuidIds1795856376161`), so the upgrade needs downtime: suspend the chart's `cronJobs` and
+  wait for running Jobs to finish, scale the app to 0 and wait for its pods to exit, then start only 0.13 and resume
+  the `cronJobs`. It locks and rewrites the steps and conversation items: plan a window on a large database.
+  PostgreSQL 13 or later is required.
+- No env variable or route the template uses changes. Records and wire views move to `@chamvi/core-kit`, errors to
+  `@chamvi/errors` (both re-exported by `@chamvi/app`).
+- Adopting `databaseModule()` later: its `better-sqlite3` devDependency must be `^13.2.0`.
+- With `AUTHUP_URL`: a realm name in `AUTHUP_REALM` is sent as `realm_name`, which needs an authup server from
+  1.0.0-beta.52 on. The template sets none of these.
+
 For 0.11 to 0.12 (see [Upgrading to 0.12](https://chamvi.dev/guide/upgrading#upgrading-to-0-12)):
 
 - chamvi's own env variables drop the `CHAMVI_` prefix: rename them in `.env`, the Secret and the chart values
