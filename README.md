@@ -267,7 +267,21 @@ The environment variables are listed in the [app reference](https://chamvi.dev/r
 
 ## Upgrading chamvi
 
-Bump `@chamvi/app`, `@chamvi/cli` and `@chamvi/ui` together, then refresh the lockfile with `npm install`.
+Bump `@chamvi/app`, `@chamvi/cli` and `@chamvi/ui` together. npm refuses a minor bump in one step (`ERESOLVE`: the
+lockfile still holds the old `@chamvi/http`, a peer of the dashboard), so take the dashboard out first:
+
+```bash
+npm uninstall @chamvi/ui
+npm install @chamvi/app@^0.14.0 @chamvi/cli@^0.14.0
+npm install @chamvi/ui@^0.14.0
+```
+
+For 0.13 to 0.14 (see [Upgrading to 0.14](https://chamvi.dev/guide/upgrading#upgrading-to-0-14)):
+
+- No store migration ships, and no env variable or route the template uses changes: a normal rollout is enough.
+- After adding `@chamvi/chat-whatsapp`: install `baileys` 7.2.3. The version 0.13 pins lets a caller pass as an allowed
+  sender ([GHSA-gr39-hf76-ppfv](https://github.com/advisories/GHSA-gr39-hf76-ppfv)). The template does not use it.
+
 For 0.12 to 0.13 (see [Upgrading to 0.13](https://chamvi.dev/guide/upgrading#upgrading-to-0-13)):
 
 - A store migration ships (`UuidIds1795856376161`), so the upgrade needs downtime: suspend the chart's `cronJobs` and
