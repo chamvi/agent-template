@@ -17,9 +17,9 @@
     },
     "dependencies": {
         "@ai-sdk/anthropic": "^4.0.120",
-        "@chamvi/app": "^0.14.0",
-        "@chamvi/cli": "^0.14.0",
-        "@chamvi/ui": "^0.14.0",
+        "@chamvi/app": "^0.14.1",
+        "@chamvi/cli": "^0.14.1",
+        "@chamvi/ui": "^0.14.1",
         "ai": "^7.1.5",
         "pg": "^8",
         "typeorm": "^1.1.3",
