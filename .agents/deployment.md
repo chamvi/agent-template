@@ -19,6 +19,8 @@ Build with `npm run build`, then start with `npm run start` using the process en
 | `BASE_PATH` | Shared HTTP prefix, such as `/api` |
 | `SCHEDULER` | In-process cron firing, disable for external CronJobs |
 | `ENCRYPTION_KEYS` | Once the dashboard saves a connection (settings-only ones too), and with `whatsappModule()`: keyring for stored connection secrets and sessions, one value shared by every pod, kept in a secret |
+| `CONNECTIONS_ALLOW_PRIVATE` | `true` lets mail, calendar and GitHub connections saved in the dashboard reach private addresses or use an unencrypted transport (default `false`) |
+| `CONNECTIONS_POLL_MS` | How often each replica looks for saved connection changes (default `5000`) |
 | `AGENTS_DIR` | Optional folder agents beside the explicit entry |
 | `AGENTS` | Optional comma-separated npm packages that export agents (installed in `dependencies`; the first start after a version bump cancels their unsettled runs) |
 
