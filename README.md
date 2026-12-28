@@ -272,9 +272,20 @@ lockfile still holds the old `@chamvi/http`, a peer of the dashboard), so take t
 
 ```bash
 npm uninstall @chamvi/ui
-npm install @chamvi/app@^0.14.0 @chamvi/cli@^0.14.0
-npm install @chamvi/ui@^0.14.0
+npm install @chamvi/app@^0.15.0 @chamvi/cli@^0.15.0
+npm install @chamvi/ui@^0.15.0
 ```
+
+For 0.14 to 0.15 (see [Upgrading to 0.15](https://chamvi.dev/guide/upgrading#upgrading-to-0-15)):
+
+- A store migration ships (`StepKindLength1798119362728`). It only widens `chamvi_steps.kind`, so no downtime is
+  needed. With `MIGRATE=false`, run `chamvi migrate` with the new image before it starts.
+- The start logs a warning for each model agent whose model has no known context window: its runs are not compacted, as
+  before. Set `modelSettings["<provider>/<model id>"].contextWindow` in `chamvi.json`, or `context: false` on the agent.
+- Anthropic models get prompt-cache breakpoints by default; `promptCache: false` on the agent turns them off.
+- A mail, calendar or GitHub connection saved in the dashboard that points at a private address or uses an unencrypted
+  transport needs `CONNECTIONS_ALLOW_PRIVATE=true`. Saved changes to a connection apply without a restart.
+- A variable set to whitespace only fails the start; an empty one stays unset.
 
 For 0.13 to 0.14 (see [Upgrading to 0.14](https://chamvi.dev/guide/upgrading#upgrading-to-0-14)):
 
