@@ -20,8 +20,10 @@
         "@chamvi/app": "^0.15.0",
         "@chamvi/cli": "^0.15.0",
         "@chamvi/ui": "^0.15.0",
+        "@routup/decorators": "^5.7.1",
         "ai": "^7.1.18",
         "pg": "^8",
+        "routup": "^6.7.0",
         "typeorm": "^1.1.3",
         "zod": "^4.1.8"
     },

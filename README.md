@@ -103,17 +103,27 @@ The app entry sets `createApp({ model: 'anthropic/claude-sonnet-5-5', agents: [e
 
 Import the agent API from `@chamvi/app`, not `@chamvi/core` or `orkos`. Relative imports carry `.ts`, and `src/index.ts` stays a synchronous `export default createApp(...)` that starts nothing.
 
-`src/modules.ts` enables only the dashboard. Install a feature package before uncommenting its import and module:
+`src/modules.ts` enables the dashboard and the app's own `summariesModule()`. Install a feature package before uncommenting its import and module:
 
 | Module | Install | What it adds |
 |---|---|---|
 | `uiModule()` | `@chamvi/ui` (included) | The dashboard at `/ui/` |
+| `summariesModule()` | Nothing extra (`src/summaries`) | The app's own route `GET /summaries/<runId>` |
 | `githubModule()` | `@chamvi/github` | The `github` channel: signed deliveries at `/channels/github`, comments and approval links out |
 | `sandboxModule({ provider: 'kubernetes' })` | `@chamvi/sandbox`, `@chamvi/sandbox-k8s` | Run-scoped workspaces; needs a namespace, RBAC and network policy |
 | `openclawModule()` | `@chamvi/channel-openclaw` | The `openclaw` channel: messages to a concrete OpenClaw destination |
 | `consoleChannelModule()` | Nothing extra | The `console` channel: messages on stderr |
+| `knowledgeModule()` with `vectorStoreModule()` | `@chamvi/knowledge`, `@chamvi/store-db-vector` | Knowledge collections in PostgreSQL; the database needs pgvector 0.8 or later, for example `pgvector/pgvector:pg18` |
 
 Feature modules come from the package's `/module` subpath (`@chamvi/github/module`); `consoleChannelModule` comes from `@chamvi/app`. Module factories read their environment when called. GitHub tools get the shared app with `injectGithubContext(ctx)` from `@chamvi/github`; tools reach a channel with `ctx.channels.findOne(name)`.
+
+`src/summaries` shows how an app adds a route of its own: `module.ts` contributes the controller, `controller.ts` reads the request and `service.ts` checks the permission and does the work. The route runs behind chamvi's authentication, rate limit and error handler:
+
+```bash
+curl -H "Authorization: Bearer change-me-dev-token-0001" http://127.0.0.1:3000/summaries/<runId>
+```
+
+Decorators need `experimentalDecorators` in `tsconfig.json`. See [Controllers](https://chamvi.dev/guide/controllers). Delete the folder and its line in `src/modules.ts` when you do not need it.
 
 Folder agents are optional next to the code agents: put a default-exported agent in `agents/<name>/agent.ts` (or the directory in `AGENTS_DIR`), named like its folder. The app loads and watches them in start mode. Agents in their own npm package load by name: list the package in `createApp({ agents: [example, '@acme/review-agent'] })`, `chamvi.json` `"agents"` or `AGENTS` (comma-separated), install it in `dependencies` and default-export the agent (or an array, or a factory returning one). Its revision is the package version (in dev plus a content hash), so the first start after a version bump cancels its unsettled runs; see [Agent Packages](https://chamvi.dev/guide/agent-packages).
 
