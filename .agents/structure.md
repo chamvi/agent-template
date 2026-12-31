@@ -5,6 +5,7 @@ agent-template/
 ├── src/
 │   ├── index.ts                 # Default-exported app, no start call
 │   ├── modules.ts               # UI enabled; optional feature examples commented
+│   ├── summaries/               # The app's own route: module, controller, service
 │   └── agents/example.ts        # HTTP + cron agent, count_words tool
 ├── test/
 │   ├── vitest.config.ts         # Unit glob, real installed package resolution
@@ -38,7 +39,8 @@ agent-template/
 |---|---|
 | `src/index.ts` | Compose agents/modules into `createApp`, default-export it |
 | `src/agents/example.ts` | Export `example`, `countWords`, `EXAMPLE_MODEL`; no process lifecycle |
-| `src/modules.ts` | Enable `uiModule()`; document feature-package module imports |
+| `src/summaries/` | `summariesModule()`: `GET /summaries/:runId`; permission check and lookup in `service.ts` only |
+| `src/modules.ts` | Enable `uiModule()` and `summariesModule()`; document feature-package module imports |
 | `test/utils/model.ts` | V4 scripted stream and `AppOptions.models` provider override |
 | `test/utils/process.ts` | Isolated-env CLI subprocesses, captured output, timeout and temp folders |
 
@@ -50,6 +52,7 @@ The app is not a library and has no barrel export API. Add code agents under `sr
 - `@chamvi/cli`: dev/build/start/run-job/migrate process entry points.
 - `@chamvi/ui`: dashboard server module and prebuilt browser app.
 - `ai`, `@ai-sdk/anthropic`: model/tool types, streaming and Anthropic provider.
+- `@routup/decorators`, `routup`: the decorators and event type of the app's controllers.
 - `zod`: tool input and HTTP subscription schemas.
 - `typeorm`, `pg`: required app peers for PostgreSQL storage.
 

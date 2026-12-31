@@ -3,6 +3,7 @@
     "compilerOptions": {
         "allowImportingTsExtensions": true,
         "erasableSyntaxOnly": true,
+        "experimentalDecorators": true,
         "noEmit": true
     },
     "include": ["src", "test"]

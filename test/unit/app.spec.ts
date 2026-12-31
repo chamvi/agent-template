@@ -13,6 +13,7 @@ import { fakeModel, fakeModels } from '../utils/model.ts';
 import { freePort } from '../utils/port.ts';
 
 const TOKEN = 'test-token-0000000001';
+const WEAK_TOKEN = 'test-token-0000000002';
 let base: string;
 let app: IApp;
 
@@ -37,6 +38,10 @@ beforeAll(async () => {
                 value: TOKEN,
                 id: 'test',
                 permissions: '*',
+            }, {
+                value: WEAK_TOKEN,
+                id: 'weak',
+                permissions: [],
             }]),
         },
     });
@@ -133,6 +138,29 @@ it('completes a REST run with a stored tool result and deduplicates retries', as
                     output: { words: 3 },
                 }),
             ]),
+        });
+    }, { timeout: 2_000 });
+});
+
+it('serves the summary of a run through the controller of the summaries module', async () => {
+    const { runId } = await (await post({ text: 'one two three' })).json() as { runId: string };
+    const get = (id: string, token?: string) => fetch(`${base}/summaries/${id}`, { headers: token ? { authorization: `Bearer ${token}` } : {} });
+
+    expect((await get(runId)).status).toBe(401);
+    expect((await get(runId, WEAK_TOKEN)).status).toBe(403);
+    // the same answer for a run that does not exist
+    expect((await get('unknown', WEAK_TOKEN)).status).toBe(403);
+    const missing = await get('unknown', TOKEN);
+    expect(missing.status).toBe(404);
+    expect(await missing.json()).toMatchObject({ code: 'not_found' });
+
+    await vi.waitFor(async () => {
+        const res = await get(runId, TOKEN);
+        expect(res.status).toBe(200);
+        expect(await res.json()).toEqual({
+            runId,
+            status: 'completed',
+            summary: 'Three words.',
         });
     }, { timeout: 2_000 });
 });
