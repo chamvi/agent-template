@@ -17,7 +17,7 @@ RUN npx chamvi build && npm prune --omit=dev \
     && { npm ls --omit=dev --all --parseable --long 2>/dev/null || true; } \
         | grep ':EXTRANEOUS$' | cut -d: -f1 | xargs -r rm -rf
 
-FROM ghcr.io/chamvi/node:26@sha256:e9d9de799f2285580e09b9eaaf3314e11e78061958cefc72bfb2e8df2bba3c3a
+FROM ghcr.io/chamvi/node:26@sha256:c196035a0bb0a8ff561c15a3bb2f7c64eff6e68d4e8db009347159a5e99d181e
 COPY --from=build /app/package.json ./
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
